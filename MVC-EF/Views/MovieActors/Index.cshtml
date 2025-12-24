@@ -1,0 +1,42 @@
+@model IEnumerable<MVC_EF.Models.MovieActor>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Movie)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Actor)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Movie.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Actor.ActorName)
+            </td>
+            <td>
+                 @Html.ActionLink("Edit", "Edit", new { movieId=item.MovieId, actorId=item.ActorId }) |
+                 @Html.ActionLink("Details", "Details", new { movieId = item.MovieId, actorId = item.ActorId }) |
+                 @Html.ActionLink("Delete", "Delete", new { movieId = item.MovieId, actorId = item.ActorId })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

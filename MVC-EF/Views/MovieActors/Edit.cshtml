@@ -1,0 +1,49 @@
+@model MVC_EF.Models.MovieActor
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "_Layout";
+}
+
+<h1>Edit</h1>
+
+<h4>MovieActor</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <!-- Composite keys as hidden inputs -->
+            <input type="hidden" name="movieId" value="@Model.MovieId" />
+            <input type="hidden" name="actorId" value="@Model.ActorId" />
+            
+            <!-- Also bind to model just in case, though Controller uses params -->
+            <input type="hidden" asp-for="MovieId" />
+            <input type="hidden" asp-for="ActorId" />
+
+            <!-- Display non-editable keys or allow edit via select (which implies delete+create usually) -->
+            <!-- For this simple example, we allow changing the Actor/Movie which effectively updates the FKs -->
+            <div class="form-group">
+                <label asp-for="MovieId" class="control-label"></label>
+                <select asp-for="MovieId" class="form-control" asp-items="ViewBag.MovieId"></select>
+                <span asp-validation-for="MovieId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ActorId" class="control-label"></label>
+                <select asp-for="ActorId" class="form-control" asp-items="ViewBag.ActorId"></select>
+                <span asp-validation-for="ActorId" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

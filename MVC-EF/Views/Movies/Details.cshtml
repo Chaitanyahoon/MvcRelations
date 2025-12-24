@@ -1,0 +1,41 @@
+@model MVC_EF.Models.Movie
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "_Layout";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Movie</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+        <dt class="col-sm-2">
+            Actors
+        </dt>
+        <dd class="col-sm-10">
+            <ul>
+                @if (Model.MovieActors != null)
+                {
+                    @foreach (var actor in Model.MovieActors.Select(ma => ma.Actor).Where(a => a != null))
+                    {
+                        <li>
+                            @actor!.ActorName
+                        </li>
+                    }
+                }
+            </ul>
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.MovieId">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
